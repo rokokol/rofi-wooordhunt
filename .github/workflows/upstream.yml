@@ -24,6 +24,7 @@ jobs:
       # failure the offline suite can never produce on its own
       - name: the saved pages still parse like the pages being served
         run: |
+          # shellcheck disable=SC2016 # expanded by the bash -c below, not this shell
           nix develop --no-write-lock-file -c bash -c '
             ./tests/refresh.sh fresh
             FIXTURES=$PWD/fresh ./tests/run.sh'
